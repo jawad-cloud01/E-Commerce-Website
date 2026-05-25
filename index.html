@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StepUp Store | Shoes & Clothes</title>
+    
+    <!-- 1. BOOTSTRAP 5 CSS (For Bonus Marks) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- 2. YOUR CUSTOM CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 3. NAVIGATION (Semantic <nav> tag) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">StepUp Store</a>
+            <div class="navbar-nav">
+                <a class="nav-link active" href="index.html">Shop</a>
+                <!-- We need this link for the Admin Panel requirement -->
+                <a class="nav-link text-warning" href="admin.html">Admin Panel</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- 4. HERO SECTION (Semantic <header> tag) -->
+    <header class="bg-light py-5 border-bottom mb-4">
+        <div class="container text-center">
+            <h1 class="fw-bolder">Latest Trends in Shoes & Clothes</h1>
+            <p class="lead mb-0">Quality products delivered to your door.</p>
+        </div>
+    </header>
+
+    <!-- 5. MAIN CONTENT (Semantic <main> tag) -->
+    <main class="container">
+        
+        <!-- FILTER SECTION (Required Feature 3.1) -->
+        <section class="row mb-4">
+            <div class="col-md-4">
+                <label for="categoryFilter" class="form-label">Filter by Category:</label>
+                <select id="categoryFilter" class="form-select">
+                    <option value="all">All Products</option>
+                    <option value="shoes">Shoes</option>
+                    <option value="clothes">Clothes</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- PRODUCT GRID (Where JavaScript will inject the data) -->
+        <section>
+            <!-- This ID is the "Hook" for our app.js -->
+            <div id="product-list" class="row g-4">
+                <!-- Our JS will fill this area automatically -->
+                <p class="text-center">Loading products...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 6. FOOTER (Semantic <footer> tag) -->
+    <footer class="py-5 bg-dark mt-5">
+        <div class="container"><p class="m-0 text-center text-white">Copyright &copy; StepUp Store 2024</p></div>
+    </footer>
+
+    <!-- 7. YOUR JAVASCRIPT FILE -->
+    <!-- We put it at the bottom so the HTML loads first -->
+    <script src="app.js"></script>
+</body>
+</html>

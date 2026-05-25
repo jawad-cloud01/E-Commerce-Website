@@ -1,0 +1,16 @@
+h1 {
+    text-shadow: 1px 0px 2px rgb(31, 26, 18);
+}
+
+h2 {
+    text-shadow: 1px 0px 2px rgb(31, 25, 27);
+}
+
+select {
+    text-shadow: 1px 0px 1px rgb(25, 35, 29);
+}
+
+a {
+    text-shadow: 1px 0px 1px rgb(25, 35, 29);
+    text-align: left;
+}

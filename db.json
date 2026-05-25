@@ -1,0 +1,58 @@
+{
+    "products": [
+        {
+            "id": 1,
+            "name": "Blue and White Sneakers",
+            "category": "shoes",
+            "price": 5500,
+            "stock": 15,
+            "description": "High-quality running shoes",
+            "image": "https://shopse.pk/wp-content/uploads/2019/11/Buy-Best-Quality-IMPORTED-Full-Blue-Shoes-for-Men-NB02-at-Most-Affordable-Price-by-shopse.pk-in-Pakistan-1.jpg"
+        },
+        {
+            "id": 2,
+            "name": "Cotton Shirt",
+            "category": "clothes",
+            "price": 2500,
+            "stock": 20,
+            "description": "100% pure cotton formal shirt",
+            "image": "https://discountstore.pk/cdn/shop/files/5_7e790984-c562-4dbb-9883-ec793f6508df.webp?v=1732890801.jpg"
+        },
+        {
+            "id": 3,
+            "name": "Black Heels",
+            "category": "shoes",
+            "price": 3500,
+            "stock": 35,
+            "description": "pure premium and classic heels",
+            "image": "https://m.media-amazon.com/images/I/514Yk71NkSL._AC_SX679_.jpg"
+        },
+        {
+            "id": 4,
+            "name": "Black Lahenga",
+            "category": "clothes",
+            "price": 10000,
+            "stock": 10,
+            "description": "100% pure handmade lehnga",
+            "image": "https://assets2.andaazfashion.com/media/catalog/product/cache/1/image/500x750/a12781a7f2ccb3d663f7fd01e1bd2e4e/d/e/design-no-dmv14853-anarkali-collection-front2--black.jpg"
+        },
+        {
+            "id": 5,
+            "name": "Black Lofars",
+            "category": "clothes",
+            "price": 5000,
+            "stock": 10,
+            "description": "100% pure leather lofars",
+            "image": "https://icon-amsterdam.com/cdn/shop/files/1._IC_S25_TCLL_14_42_NAVYBLU_0001.jpg?v=1750750902&width=600.jpg"
+        },
+        {
+            "id": 6,
+            "name": "Black Women Shirt",
+            "category": "clothes",
+            "price": 3500,
+            "stock": 20,
+            "description": "100% pure cotton formal shirt",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/198eb7874d414b0302d793c4728930bf.jpg_720x720q80.jpg_.webp"
+        }
+    ]
+}
