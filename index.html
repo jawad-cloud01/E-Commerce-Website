@@ -1,72 +1,311 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StepUp Store | Shoes & Clothes</title>
-    
-    <!-- 1. BOOTSTRAP 5 CSS (For Bonus Marks) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- 2. YOUR CUSTOM CSS -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StepUp Store — Shoes & Clothing</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👟</text></svg>" />
 </head>
 <body>
 
-    <!-- 3. NAVIGATION (Semantic <nav> tag) -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">StepUp Store</a>
-            <div class="navbar-nav">
-                <a class="nav-link active" href="index.html">Shop</a>
-                <!-- We need this link for the Admin Panel requirement -->
-                <a class="nav-link text-warning" href="admin.html">Admin Panel</a>
-            </div>
+  <!-- ======= NAVIGATION ======= -->
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">STEPUP</a>
+      <ul class="nav-links">
+        <li><a href="#products" class="active">Shop</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#order-section">Order</a></li>
+      </ul>
+      <a href="admin.html" class="nav-admin-link">⚙ Admin Panel</a>
+    </div>
+  </nav>
+
+  <!-- ======= HERO ======= -->
+  <section class="hero" aria-label="Hero banner">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <p class="hero-label">New Season · 2025</p>
+        <h1>DRESS TO <span>IMPRESS.</span></h1>
+        <p class="hero-desc">
+          Premium shoes and clothing from top global brands — Nike, Adidas, Levi's and more.
+          Authentic products, competitive prices, delivered to your door.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary btn-lg">Shop Now →</a>
+          <a href="#order-section" class="btn btn-outline btn-lg">Place Order</a>
         </div>
-    </nav>
-
-
-    <!-- 4. HERO SECTION (Semantic <header> tag) -->
-    <header class="bg-light py-5 border-bottom mb-4">
-        <div class="container text-center">
-            <h1 class="fw-bolder">Latest Trends in Shoes & Clothes</h1>
-            <p class="lead mb-0">Quality products delivered to your door.</p>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num" id="hero-total-products">—</div>
+            <div class="hero-stat-label">Products</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">10+</div>
+            <div class="hero-stat-label">Brands</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">500+</div>
+            <div class="hero-stat-label">Customers</div>
+          </div>
         </div>
-    </header>
+      </div>
+      <div class="hero-image-grid" aria-hidden="true">
+        <div class="hero-img-card">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="Nike shoe" />
+        </div>
+        <div class="hero-img-card">
+          <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=300&q=80" alt="Jeans" />
+        </div>
+        <div class="hero-img-card">
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=300&q=80" alt="Hoodie" />
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- 5. MAIN CONTENT (Semantic <main> tag) -->
-    <main class="container">
-        
-        <!-- FILTER SECTION (Required Feature 3.1) -->
-        <section class="row mb-4">
-            <div class="col-md-4">
-                <label for="categoryFilter" class="form-label">Filter by Category:</label>
-                <select id="categoryFilter" class="form-select">
-                    <option value="all">All Products</option>
-                    <option value="shoes">Shoes</option>
-                    <option value="clothes">Clothes</option>
-                </select>
+  <!-- ======= PRODUCTS SECTION ======= -->
+  <main>
+    <section class="section" id="products" aria-label="Products listing">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">OUR <span>COLLECTION</span></h2>
+          <p class="section-subtitle">Browse and filter through our curated selection</p>
+        </div>
+        <a href="#order-section" class="btn btn-primary">+ Place Order</a>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar" role="search" aria-label="Product filters">
+        <div class="filter-btn-group" role="group" aria-label="Category filter">
+          <button class="filter-chip active" data-filter="category" data-value="all">All</button>
+          <button class="filter-chip" data-filter="category" data-value="shoes">👟 Shoes</button>
+          <button class="filter-chip" data-filter="category" data-value="clothing">👕 Clothing</button>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-brand">Brand</label>
+          <select class="filter-select" id="filter-brand" aria-label="Filter by brand">
+            <option value="all">All Brands</option>
+            <option value="Nike">Nike</option>
+            <option value="Adidas">Adidas</option>
+            <option value="Puma">Puma</option>
+            <option value="New Balance">New Balance</option>
+            <option value="Levi's">Levi's</option>
+            <option value="Zara">Zara</option>
+            <option value="H&M">H&M</option>
+            <option value="Tommy Hilfiger">Tommy Hilfiger</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-price">Max Price (PKR)</label>
+          <select class="filter-select" id="filter-price" aria-label="Filter by price">
+            <option value="all">Any Price</option>
+            <option value="3000">Under 3,000</option>
+            <option value="7000">Under 7,000</option>
+            <option value="10000">Under 10,000</option>
+            <option value="15000">Under 15,000</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-sort">Sort</label>
+          <select class="filter-select" id="filter-sort" aria-label="Sort products">
+            <option value="default">Default</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products-grid" role="list" aria-live="polite" aria-label="Products">
+        <!-- Filled by app.js -->
+      </div>
+    </section>
+
+    <!-- ======= ORDER FORM SECTION ======= -->
+    <section class="section" id="order-section" aria-label="Place an order">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+        <div>
+          <div class="section-header" style="margin-bottom:1.5rem;">
+            <div>
+              <h2 class="section-title">PLACE <span>ORDER</span></h2>
+              <p class="section-subtitle">Fill in your details and we'll process your order</p>
             </div>
-        </section>
+          </div>
 
-        <!-- PRODUCT GRID (Where JavaScript will inject the data) -->
-        <section>
-            <!-- This ID is the "Hook" for our app.js -->
-            <div id="product-list" class="row g-4">
-                <!-- Our JS will fill this area automatically -->
-                <p class="text-center">Loading products...</p>
+          <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2rem;">
+            <form id="order-form" novalidate aria-label="Order form">
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="order-name">Full Name <span class="required">*</span></label>
+                  <input class="form-input" type="text" id="order-name" name="customerName"
+                    placeholder="e.g. Ahmed Hassan" autocomplete="name" />
+                  <div class="form-error" id="error-name" role="alert" aria-live="polite"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="order-email">Email Address <span class="required">*</span></label>
+                  <input class="form-input" type="email" id="order-email" name="customerEmail"
+                    placeholder="you@example.com" autocomplete="email" />
+                  <div class="form-error" id="error-email" role="alert" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="order-phone">Phone Number <span class="required">*</span></label>
+                <input class="form-input" type="tel" id="order-phone" name="customerPhone"
+                  placeholder="03XX-XXXXXXX" autocomplete="tel" />
+                <div class="form-error" id="error-phone" role="alert" aria-live="polite"></div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="order-product">Select Product <span class="required">*</span></label>
+                  <select class="form-select" id="order-product" name="productId" aria-label="Choose a product">
+                    <option value="">— Choose a product —</option>
+                  </select>
+                  <div class="form-error" id="error-product" role="alert" aria-live="polite"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="order-qty">Quantity <span class="required">*</span></label>
+                  <input class="form-input" type="number" id="order-qty" name="quantity"
+                    placeholder="1" min="1" max="10" value="1" />
+                  <div class="form-error" id="error-qty" role="alert" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="order-address">Delivery Address <span class="required">*</span></label>
+                <textarea class="form-textarea" id="order-address" name="address" rows="3"
+                  placeholder="House #, Street, City"></textarea>
+                <div class="form-error" id="error-address" role="alert" aria-live="polite"></div>
+              </div>
+
+              <!-- Order Summary (dynamic) -->
+              <div id="order-summary-box" style="background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; margin-bottom:1.25rem; display:none;">
+                <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:0.5rem;">Order Summary</div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span id="summary-name" style="font-size:0.9rem; font-weight:600;"></span>
+                  <span id="summary-total" style="font-family:var(--font-display); font-size:1.5rem; color:var(--accent);"></span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full btn-lg" id="order-submit-btn">
+                <span id="order-btn-text">Confirm Order →</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right side info -->
+        <div>
+          <div class="section-header" style="margin-bottom:1.5rem;">
+            <div>
+              <h2 class="section-title">WHY <span>US?</span></h2>
             </div>
-        </section>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; display:flex; gap:1rem; align-items:flex-start;">
+              <div class="stat-icon accent" style="flex-shrink:0;">🚚</div>
+              <div>
+                <div style="font-weight:700; margin-bottom:0.25rem;">Fast Delivery</div>
+                <div style="font-size:0.875rem; color:var(--text-muted);">Orders are dispatched within 24 hours across Pakistan with tracking provided.</div>
+              </div>
+            </div>
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; display:flex; gap:1rem; align-items:flex-start;">
+              <div class="stat-icon green" style="flex-shrink:0;">✅</div>
+              <div>
+                <div style="font-weight:700; margin-bottom:0.25rem;">100% Authentic</div>
+                <div style="font-size:0.875rem; color:var(--text-muted);">Every product is genuine and sourced directly from authorized distributors.</div>
+              </div>
+            </div>
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; display:flex; gap:1rem; align-items:flex-start;">
+              <div class="stat-icon blue" style="flex-shrink:0;">🔄</div>
+              <div>
+                <div style="font-weight:700; margin-bottom:0.25rem;">Easy Returns</div>
+                <div style="font-size:0.875rem; color:var(--text-muted);">7-day hassle-free return policy. Wrong size? We'll exchange it free of charge.</div>
+              </div>
+            </div>
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; display:flex; gap:1rem; align-items:flex-start;">
+              <div class="stat-icon orange" style="flex-shrink:0;">💳</div>
+              <div>
+                <div style="font-weight:700; margin-bottom:0.25rem;">Cash on Delivery</div>
+                <div style="font-size:0.875rem; color:var(--text-muted);">Pay only when you receive your order. No advance payment required.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    </main>
+  <!-- ======= FOOTER ======= -->
+  <footer class="site-footer" id="about" role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-logo">STEPUP</div>
+        <p class="footer-desc">
+          Pakistan's go-to destination for premium shoes and clothing. Authentic brands, unbeatable prices.
+        </p>
+      </div>
+      <div>
+        <h3 class="footer-col-title">Shop</h3>
+        <ul class="footer-links">
+          <li><a href="#products">All Products</a></li>
+          <li><a href="#products">Shoes</a></li>
+          <li><a href="#products">Clothing</a></li>
+          <li><a href="#order-section">Place Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-col-title">Brands</h3>
+        <ul class="footer-links">
+          <li><a href="#">Nike</a></li>
+          <li><a href="#">Adidas</a></li>
+          <li><a href="#">Levi's</a></li>
+          <li><a href="#">Puma</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-col-title">Contact</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:info@stepup.pk">info@stepup.pk</a></li>
+          <li><a href="tel:+923001234567">0300-1234567</a></li>
+          <li><a href="#">Bahawalpur, Punjab</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2025 StepUp Store. BSCS Capstone Project · SP26.</p>
+      <div style="display:flex; gap:1rem; font-size:0.8rem; color:var(--text-dim);">
+        <span>Web Technologies</span>
+        <span>·</span>
+        <span>BSCS 4th Semester</span>
+      </div>
+    </div>
+  </footer>
 
-    <!-- 6. FOOTER (Semantic <footer> tag) -->
-    <footer class="py-5 bg-dark mt-5">
-        <div class="container"><p class="m-0 text-center text-white">Copyright &copy; StepUp Store 2024</p></div>
-    </footer>
+  <!-- ======= ORDER MODAL ======= -->
+  <div class="modal-overlay" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-product-title">Product Details</h2>
+        <button class="modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </div>
 
-    <!-- 7. YOUR JAVASCRIPT FILE -->
-    <!-- We put it at the bottom so the HTML loads first -->
-    <script src="app.js"></script>
+  <!-- ======= TOAST CONTAINER ======= -->
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
