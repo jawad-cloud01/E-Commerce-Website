@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StepUp Store — Shoes & Clothing</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👟</text></svg>" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👟</text></svg>" />
 </head>
+
 <body>
 
   <!-- ======= NAVIGATION ======= -->
@@ -26,7 +29,7 @@
   <section class="hero" aria-label="Hero banner">
     <div class="hero-inner">
       <div class="hero-content">
-        <p class="hero-label">New Season · 2025</p>
+        <p class="hero-label">New Season · 2026</p>
         <h1>DRESS TO <span>IMPRESS.</span></h1>
         <p class="hero-desc">
           Premium shoes and clothing from top global brands — Nike, Adidas, Levi's and more.
@@ -56,10 +59,12 @@
           <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="Nike shoe" />
         </div>
         <div class="hero-img-card">
-          <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=300&q=80" alt="Jeans" />
+          <img src="https://img.drz.lazcdn.com/static/pk/p/2053c289206716d9c9b818e04df0b30d.jpg_720x720q80.jpg"
+            alt="Trauser" />
         </div>
         <div class="hero-img-card">
-          <img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=300&q=80" alt="Hoodie" />
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRywk-KE6q1bVtUZ2TC7e-UFNzs74zsssowEg&s"
+            alt="Hoodie" />
         </div>
       </div>
     </div>
@@ -86,16 +91,9 @@
 
         <div class="filter-group">
           <label for="filter-brand">Brand</label>
+          <!-- Options are filled automatically by app.js so new brands appear without editing HTML -->
           <select class="filter-select" id="filter-brand" aria-label="Filter by brand">
             <option value="all">All Brands</option>
-            <option value="Nike">Nike</option>
-            <option value="Adidas">Adidas</option>
-            <option value="Puma">Puma</option>
-            <option value="New Balance">New Balance</option>
-            <option value="Levi's">Levi's</option>
-            <option value="Zara">Zara</option>
-            <option value="H&M">H&M</option>
-            <option value="Tommy Hilfiger">Tommy Hilfiger</option>
           </select>
         </div>
 
@@ -138,7 +136,8 @@
             </div>
           </div>
 
-          <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2rem;">
+          <div
+            style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2rem;">
             <form id="order-form" novalidate aria-label="Order form">
 
               <div class="form-row">
@@ -158,23 +157,51 @@
 
               <div class="form-group">
                 <label class="form-label" for="order-phone">Phone Number <span class="required">*</span></label>
-                <input class="form-input" type="tel" id="order-phone" name="customerPhone"
-                  placeholder="03XX-XXXXXXX" autocomplete="tel" />
+                <input class="form-input" type="tel" id="order-phone" name="customerPhone" placeholder="03XX-XXXXXXX"
+                  autocomplete="tel" />
                 <div class="form-error" id="error-phone" role="alert" aria-live="polite"></div>
               </div>
 
               <div class="form-row">
                 <div class="form-group">
                   <label class="form-label" for="order-product">Select Product <span class="required">*</span></label>
-                  <select class="form-select" id="order-product" name="productId" aria-label="Choose a product">
+
+                  <!-- 
+                    CUSTOM PRODUCT PICKER
+                    - The real <select> is hidden (display:none) but still holds the actual value
+                    - When no product is chosen: the dropdown list is visible
+                    - When a product IS chosen: we hide the list and show a nice "selected" box
+                    - A "Change" link lets the user go back to the list
+                    This way the order form always knows which product was chosen (via the hidden select),
+                    but the user sees a cleaner, simpler UI instead of a long dropdown.
+                  -->
+
+                  <!-- Hidden real select — used for form value & validation -->
+                  <select class="form-select" id="order-product" name="productId" aria-label="Choose a product" style="display:none;">
                     <option value="">— Choose a product —</option>
                   </select>
+
+                  <!-- Custom picker wrapper -->
+                  <div id="product-picker" class="product-picker">
+
+                    <!-- This list of buttons is shown when nothing is selected yet -->
+                    <div id="product-picker-list" class="product-picker-list">
+                      <!-- Filled by app.js -->
+                    </div>
+
+                    <!-- This box is shown AFTER the user picks a product -->
+                    <div id="product-picker-selected" class="product-picker-selected" style="display:none;">
+                      <span id="product-picker-label"></span>
+                      <button type="button" id="product-picker-change" class="product-picker-change-btn">Change</button>
+                    </div>
+                  </div>
+
                   <div class="form-error" id="error-product" role="alert" aria-live="polite"></div>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="order-qty">Quantity <span class="required">*</span></label>
-                  <input class="form-input" type="number" id="order-qty" name="quantity"
-                    placeholder="1" min="1" max="10" value="1" />
+                  <input class="form-input" type="number" id="order-qty" name="quantity" placeholder="1" min="1"
+                    max="10" value="1" />
                   <div class="form-error" id="error-qty" role="alert" aria-live="polite"></div>
                 </div>
               </div>
@@ -187,11 +214,15 @@
               </div>
 
               <!-- Order Summary (dynamic) -->
-              <div id="order-summary-box" style="background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; margin-bottom:1.25rem; display:none;">
-                <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:0.5rem;">Order Summary</div>
+              <div id="order-summary-box"
+                style="background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; margin-bottom:1.25rem; display:none;">
+                <div
+                  style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:0.5rem;">
+                  Order Summary</div>
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <span id="summary-name" style="font-size:0.9rem; font-weight:600;"></span>
-                  <span id="summary-total" style="font-family:var(--font-display); font-size:1.5rem; color:var(--accent);"></span>
+                  <span id="summary-total"
+                    style="font-family:var(--font-display); font-size:1.5rem; color:var(--accent);"></span>
                 </div>
               </div>
 
@@ -210,32 +241,40 @@
             </div>
           </div>
           <div style="display:flex; flex-direction:column; gap:1rem;">
-            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; display:flex; gap:1rem; align-items:flex-start;">
+            <div
+              style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; display:flex; gap:1rem; align-items:flex-start;">
               <div class="stat-icon accent" style="flex-shrink:0;">🚚</div>
               <div>
                 <div style="font-weight:700; margin-bottom:0.25rem;">Fast Delivery</div>
-                <div style="font-size:0.875rem; color:var(--text-muted);">Orders are dispatched within 24 hours across Pakistan with tracking provided.</div>
+                <div style="font-size:0.875rem; color:var(--text-muted);">Orders are dispatched within 24 hours across
+                  Pakistan with tracking provided.</div>
               </div>
             </div>
-            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; display:flex; gap:1rem; align-items:flex-start;">
+            <div
+              style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; display:flex; gap:1rem; align-items:flex-start;">
               <div class="stat-icon green" style="flex-shrink:0;">✅</div>
               <div>
                 <div style="font-weight:700; margin-bottom:0.25rem;">100% Authentic</div>
-                <div style="font-size:0.875rem; color:var(--text-muted);">Every product is genuine and sourced directly from authorized distributors.</div>
+                <div style="font-size:0.875rem; color:var(--text-muted);">Every product is genuine and sourced directly
+                  from authorized distributors.</div>
               </div>
             </div>
-            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; display:flex; gap:1rem; align-items:flex-start;">
+            <div
+              style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; display:flex; gap:1rem; align-items:flex-start;">
               <div class="stat-icon blue" style="flex-shrink:0;">🔄</div>
               <div>
                 <div style="font-weight:700; margin-bottom:0.25rem;">Easy Returns</div>
-                <div style="font-size:0.875rem; color:var(--text-muted);">7-day hassle-free return policy. Wrong size? We'll exchange it free of charge.</div>
+                <div style="font-size:0.875rem; color:var(--text-muted);">7-day hassle-free return policy. Wrong size?
+                  We'll exchange it free of charge.</div>
               </div>
             </div>
-            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; display:flex; gap:1rem; align-items:flex-start;">
+            <div
+              style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; display:flex; gap:1rem; align-items:flex-start;">
               <div class="stat-icon orange" style="flex-shrink:0;">💳</div>
               <div>
                 <div style="font-weight:700; margin-bottom:0.25rem;">Cash on Delivery</div>
-                <div style="font-size:0.875rem; color:var(--text-muted);">Pay only when you receive your order. No advance payment required.</div>
+                <div style="font-size:0.875rem; color:var(--text-muted);">Pay only when you receive your order. No
+                  advance payment required.</div>
               </div>
             </div>
           </div>
@@ -308,4 +347,5 @@
 
   <script src="app.js"></script>
 </body>
+
 </html>
