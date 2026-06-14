@@ -1,7 +1,7 @@
 # StepUp Store — Shoes & Clothing E-Commerce
 ### Web Technologies Capstone Project · SP26
-**Course:** Web Technologies | **Semester:** BSCS 4th | **Section:** 1M / 2M
-**Student Name:** [Your Name Here] | **Roll No:** [Your Roll No Here]
+**Course:** Web Technologies | **Semester:** BSCS 4th | **Section:**  2M
+**Student Name:** [Jawad Ahmad] | **Roll No:** [F24BDOCS1M01049]
 
 ---
 

@@ -1,11 +1,5 @@
-/* =========================================
-   STEPUP STORE — Main Stylesheet
-   Author: Capstone Project SP26
-   ========================================= */
+ @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap');
-
-/* ---- CSS Variables ---- */
 :root {
   --bg: #0d0d0d;
   --surface: #161616;
@@ -28,12 +22,12 @@
   --font-display: 'Bebas Neue', sans-serif;
   --font-body: 'DM Sans', sans-serif;
 }
-
+ 
 /* ---- Reset & Base ---- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
 html { scroll-behavior: smooth; }
-
+ 
 body {
   background: var(--bg);
   color: var(--text);
@@ -42,18 +36,18 @@ body {
   line-height: 1.6;
   min-height: 100vh;
 }
-
+ 
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 button { cursor: pointer; font-family: var(--font-body); }
 input, select, textarea { font-family: var(--font-body); }
-
+ 
 /* ---- Scrollbar ---- */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
-
+ 
 /* =========================================
    HEADER / NAVIGATION
    ========================================= */
@@ -66,7 +60,7 @@ input, select, textarea { font-family: var(--font-body); }
   border-bottom: 1px solid var(--border);
   padding: 0 2rem;
 }
-
+ 
 .nav-inner {
   max-width: 1300px;
   margin: 0 auto;
@@ -76,7 +70,7 @@ input, select, textarea { font-family: var(--font-body); }
   height: 64px;
   gap: 2rem;
 }
-
+ 
 .nav-logo {
   font-family: var(--font-display);
   font-size: 1.8rem;
@@ -84,13 +78,13 @@ input, select, textarea { font-family: var(--font-body); }
   color: var(--accent);
   flex-shrink: 0;
 }
-
+ 
 .nav-links {
   display: flex;
   gap: 2rem;
   list-style: none;
 }
-
+ 
 .nav-links a {
   font-weight: 500;
   font-size: 0.9rem;
@@ -101,7 +95,7 @@ input, select, textarea { font-family: var(--font-body); }
   padding: 0.25rem 0;
   position: relative;
 }
-
+ 
 .nav-links a::after {
   content: '';
   position: absolute;
@@ -112,14 +106,14 @@ input, select, textarea { font-family: var(--font-body); }
   background: var(--accent);
   transition: width var(--transition);
 }
-
+ 
 .nav-links a:hover,
 .nav-links a.active {
   color: var(--text);
 }
 .nav-links a:hover::after,
 .nav-links a.active::after { width: 100%; }
-
+ 
 .nav-badge {
   background: var(--accent);
   color: #000;
@@ -132,7 +126,7 @@ input, select, textarea { font-family: var(--font-body); }
   letter-spacing: 0;
   text-transform: none;
 }
-
+ 
 .nav-admin-link {
   display: flex;
   align-items: center;
@@ -148,12 +142,12 @@ input, select, textarea { font-family: var(--font-body); }
   color: var(--text-muted);
   transition: all var(--transition);
 }
-
+ 
 .nav-admin-link:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
-
+ 
 /* =========================================
    HERO SECTION
    ========================================= */
@@ -164,7 +158,7 @@ input, select, textarea { font-family: var(--font-body); }
   overflow: hidden;
   position: relative;
 }
-
+ 
 .hero::before {
   content: '';
   position: absolute;
@@ -175,7 +169,7 @@ input, select, textarea { font-family: var(--font-body); }
   background: radial-gradient(circle, rgba(232,255,71,0.06) 0%, transparent 70%);
   pointer-events: none;
 }
-
+ 
 .hero-inner {
   max-width: 1300px;
   margin: 0 auto;
@@ -184,7 +178,7 @@ input, select, textarea { font-family: var(--font-body); }
   gap: 4rem;
   align-items: center;
 }
-
+ 
 .hero-label {
   font-size: 0.75rem;
   font-weight: 600;
@@ -193,7 +187,7 @@ input, select, textarea { font-family: var(--font-body); }
   color: var(--accent);
   margin-bottom: 1rem;
 }
-
+ 
 .hero h1 {
   font-family: var(--font-display);
   font-size: clamp(3rem, 6vw, 5.5rem);
@@ -202,11 +196,11 @@ input, select, textarea { font-family: var(--font-body); }
   color: var(--text);
   margin-bottom: 1.5rem;
 }
-
+ 
 .hero h1 span {
   color: var(--accent);
 }
-
+ 
 .hero-desc {
   color: var(--text-muted);
   font-size: 1rem;
@@ -214,13 +208,13 @@ input, select, textarea { font-family: var(--font-body); }
   margin-bottom: 2.5rem;
   line-height: 1.7;
 }
-
+ 
 .hero-actions {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
 }
-
+ 
 .hero-stats {
   display: flex;
   gap: 2.5rem;
@@ -228,14 +222,14 @@ input, select, textarea { font-family: var(--font-body); }
   padding-top: 2rem;
   border-top: 1px solid var(--border);
 }
-
+ 
 .hero-stat-num {
   font-family: var(--font-display);
   font-size: 2.2rem;
   color: var(--accent);
   line-height: 1;
 }
-
+ 
 .hero-stat-label {
   font-size: 0.8rem;
   color: var(--text-muted);
@@ -243,31 +237,31 @@ input, select, textarea { font-family: var(--font-body); }
   text-transform: uppercase;
   letter-spacing: 1px;
 }
-
+ 
 .hero-image-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 1rem;
 }
-
+ 
 .hero-img-card {
   border-radius: var(--radius);
   overflow: hidden;
   position: relative;
   background: var(--surface2);
 }
-
+ 
 .hero-img-card img {
   width: 100%;
   height: 200px;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
-
+ 
 .hero-img-card:hover img { transform: scale(1.05); }
 .hero-img-card:first-child { grid-row: span 2; }
 .hero-img-card:first-child img { height: 100%; }
-
+ 
 /* =========================================
    BUTTONS
    ========================================= */
@@ -284,7 +278,7 @@ input, select, textarea { font-family: var(--font-body); }
   transition: all var(--transition);
   white-space: nowrap;
 }
-
+ 
 .btn-primary {
   background: var(--accent);
   color: #000;
@@ -296,7 +290,7 @@ input, select, textarea { font-family: var(--font-body); }
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(232,255,71,0.3);
 }
-
+ 
 .btn-outline {
   background: transparent;
   color: var(--text);
@@ -306,7 +300,7 @@ input, select, textarea { font-family: var(--font-body); }
   border-color: var(--accent);
   color: var(--accent);
 }
-
+ 
 .btn-ghost {
   background: var(--surface2);
   color: var(--text);
@@ -315,7 +309,7 @@ input, select, textarea { font-family: var(--font-body); }
 .btn-ghost:hover {
   background: var(--border);
 }
-
+ 
 .btn-danger {
   background: rgba(255,77,77,0.1);
   color: var(--red);
@@ -325,7 +319,7 @@ input, select, textarea { font-family: var(--font-body); }
   background: rgba(255,77,77,0.2);
   border-color: var(--red);
 }
-
+ 
 .btn-success {
   background: rgba(71,255,138,0.1);
   color: var(--green);
@@ -334,17 +328,17 @@ input, select, textarea { font-family: var(--font-body); }
 .btn-success:hover {
   background: rgba(71,255,138,0.2);
 }
-
+ 
 .btn-sm { padding: 0.45rem 1rem; font-size: 0.8rem; }
 .btn-lg { padding: 1rem 2rem; font-size: 1rem; }
 .btn-full { width: 100%; justify-content: center; }
-
+ 
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
 }
-
+ 
 /* =========================================
    SECTION LAYOUT
    ========================================= */
@@ -353,7 +347,7 @@ input, select, textarea { font-family: var(--font-body); }
   max-width: 1300px;
   margin: 0 auto;
 }
-
+ 
 .section-header {
   display: flex;
   align-items: flex-end;
@@ -362,22 +356,22 @@ input, select, textarea { font-family: var(--font-body); }
   gap: 1rem;
   flex-wrap: wrap;
 }
-
+ 
 .section-title {
   font-family: var(--font-display);
   font-size: 2.4rem;
   letter-spacing: 1px;
   line-height: 1;
 }
-
+ 
 .section-title span { color: var(--accent); }
-
+ 
 .section-subtitle {
   color: var(--text-muted);
   font-size: 0.9rem;
   margin-top: 0.35rem;
 }
-
+ 
 /* =========================================
    FILTERS BAR
    ========================================= */
@@ -392,7 +386,7 @@ input, select, textarea { font-family: var(--font-body); }
   flex-wrap: wrap;
   margin-bottom: 2rem;
 }
-
+ 
 .filter-group {
   display: flex;
   align-items: center;
@@ -400,7 +394,7 @@ input, select, textarea { font-family: var(--font-body); }
   flex: 1;
   min-width: 150px;
 }
-
+ 
 .filter-group label {
   font-size: 0.78rem;
   text-transform: uppercase;
@@ -408,7 +402,7 @@ input, select, textarea { font-family: var(--font-body); }
   color: var(--text-muted);
   white-space: nowrap;
 }
-
+ 
 .filter-select,
 .filter-input {
   flex: 1;
@@ -422,28 +416,28 @@ input, select, textarea { font-family: var(--font-body); }
   appearance: none;
   min-width: 0;
 }
-
+ 
 .filter-select:focus,
 .filter-input:focus {
   outline: none;
   border-color: var(--accent);
 }
-
+ 
 option { background: var(--surface2); }
-
+ 
 .filter-select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   padding-right: 2rem;
 }
-
+ 
 .filter-btn-group {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
 }
-
+ 
 .filter-chip {
   background: transparent;
   border: 1px solid var(--border);
@@ -454,14 +448,14 @@ option { background: var(--surface2); }
   font-weight: 500;
   transition: all var(--transition);
 }
-
+ 
 .filter-chip:hover,
 .filter-chip.active {
   background: var(--accent);
   border-color: var(--accent);
   color: #000;
 }
-
+ 
 /* =========================================
    PRODUCT GRID & CARDS
    ========================================= */
@@ -470,7 +464,7 @@ option { background: var(--surface2); }
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: 1.5rem;
 }
-
+ 
 .product-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -481,35 +475,35 @@ option { background: var(--surface2); }
   display: flex;
   flex-direction: column;
 }
-
+ 
 .product-card:hover {
   border-color: rgba(232,255,71,0.3);
   box-shadow: var(--shadow-hover);
   transform: translateY(-3px);
 }
-
+ 
 .product-card.out-of-stock {
   opacity: 0.65;
 }
-
+ 
 .product-img-wrap {
   position: relative;
   overflow: hidden;
   background: var(--surface2);
   height: 240px;
 }
-
+ 
 .product-img-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.4s ease;
 }
-
+ 
 .product-card:hover .product-img-wrap img {
   transform: scale(1.07);
 }
-
+ 
 .product-badge {
   position: absolute;
   top: 0.75rem;
@@ -522,11 +516,11 @@ option { background: var(--surface2); }
   text-transform: uppercase;
   z-index: 1;
 }
-
+ 
 .badge-sale { background: var(--red); color: #fff; }
 .badge-new { background: var(--accent); color: #000; }
 .badge-out { background: var(--text-dim); color: var(--text-muted); }
-
+ 
 .product-body {
   padding: 1.25rem;
   display: flex;
@@ -534,7 +528,7 @@ option { background: var(--surface2); }
   gap: 0.5rem;
   flex: 1;
 }
-
+ 
 .product-brand {
   font-size: 0.72rem;
   text-transform: uppercase;
@@ -542,14 +536,14 @@ option { background: var(--surface2); }
   color: var(--accent);
   font-weight: 600;
 }
-
+ 
 .product-name {
   font-size: 1rem;
   font-weight: 600;
   color: var(--text);
   line-height: 1.3;
 }
-
+ 
 .product-desc {
   font-size: 0.82rem;
   color: var(--text-muted);
@@ -559,14 +553,14 @@ option { background: var(--surface2); }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-
+ 
 .product-meta {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
   margin-top: 0.25rem;
 }
-
+ 
 .product-tag {
   font-size: 0.72rem;
   background: var(--surface2);
@@ -575,7 +569,7 @@ option { background: var(--surface2); }
   padding: 2px 8px;
   border-radius: 20px;
 }
-
+ 
 .product-pricing {
   display: flex;
   align-items: center;
@@ -584,20 +578,20 @@ option { background: var(--surface2); }
   padding-top: 0.75rem;
   border-top: 1px solid var(--border);
 }
-
+ 
 .product-price {
   font-family: var(--font-display);
   font-size: 1.5rem;
   color: var(--accent);
   letter-spacing: 1px;
 }
-
+ 
 .product-original-price {
   font-size: 0.85rem;
   color: var(--text-dim);
   text-decoration: line-through;
 }
-
+ 
 .product-discount {
   font-size: 0.72rem;
   background: rgba(255,77,77,0.15);
@@ -606,13 +600,13 @@ option { background: var(--surface2); }
   border-radius: 4px;
   font-weight: 600;
 }
-
+ 
 .product-footer {
   padding: 1rem 1.25rem;
   border-top: 1px solid var(--border);
   background: var(--surface2);
 }
-
+ 
 /* =========================================
    ORDER FORM / MODAL
    ========================================= */
@@ -630,12 +624,12 @@ option { background: var(--surface2); }
   pointer-events: none;
   transition: opacity var(--transition);
 }
-
+ 
 .modal-overlay.open {
   opacity: 1;
   pointer-events: all;
 }
-
+ 
 .modal {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -647,11 +641,11 @@ option { background: var(--surface2); }
   transform: translateY(20px) scale(0.97);
   transition: transform var(--transition);
 }
-
+ 
 .modal-overlay.open .modal {
   transform: translateY(0) scale(1);
 }
-
+ 
 .modal-header {
   padding: 1.5rem;
   border-bottom: 1px solid var(--border);
@@ -659,13 +653,13 @@ option { background: var(--surface2); }
   align-items: center;
   justify-content: space-between;
 }
-
+ 
 .modal-title {
   font-family: var(--font-display);
   font-size: 1.5rem;
   letter-spacing: 1px;
 }
-
+ 
 .modal-close {
   background: var(--surface2);
   border: 1px solid var(--border);
@@ -680,16 +674,16 @@ option { background: var(--surface2); }
   transition: all var(--transition);
   flex-shrink: 0;
 }
-
+ 
 .modal-close:hover {
   border-color: var(--red);
   color: var(--red);
 }
-
+ 
 .modal-body {
   padding: 1.5rem;
 }
-
+ 
 .modal-footer {
   padding: 1.25rem 1.5rem;
   border-top: 1px solid var(--border);
@@ -697,14 +691,14 @@ option { background: var(--surface2); }
   gap: 0.75rem;
   justify-content: flex-end;
 }
-
+ 
 /* =========================================
    FORMS
    ========================================= */
 .form-group {
   margin-bottom: 1.25rem;
 }
-
+ 
 .form-label {
   display: block;
   font-size: 0.8rem;
@@ -714,12 +708,12 @@ option { background: var(--surface2); }
   color: var(--text-muted);
   margin-bottom: 0.5rem;
 }
-
+ 
 .form-label span.required {
   color: var(--red);
   margin-left: 3px;
 }
-
+ 
 .form-input,
 .form-select,
 .form-textarea {
@@ -733,7 +727,7 @@ option { background: var(--surface2); }
   transition: all var(--transition);
   appearance: none;
 }
-
+ 
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
@@ -741,20 +735,20 @@ option { background: var(--surface2); }
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(232,255,71,0.1);
 }
-
+ 
 .form-input.error,
 .form-select.error,
 .form-textarea.error {
   border-color: var(--red);
   box-shadow: 0 0 0 3px rgba(255,77,77,0.1);
 }
-
+ 
 .form-input.success,
 .form-select.success,
 .form-textarea.success {
   border-color: var(--green);
 }
-
+ 
 .form-error {
   font-size: 0.78rem;
   color: var(--red);
@@ -764,30 +758,30 @@ option { background: var(--surface2); }
   gap: 0.35rem;
   min-height: 1rem;
 }
-
+ 
 .form-hint {
   font-size: 0.78rem;
   color: var(--text-dim);
   margin-top: 0.35rem;
 }
-
+ 
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
-
+ 
 .form-select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 1rem center;
   padding-right: 2.5rem;
 }
-
+ 
 .form-textarea { resize: vertical; min-height: 80px; }
-
+ 
 option { background: var(--surface2); }
-
+ 
 /* =========================================
    TOAST NOTIFICATIONS
    ========================================= */
@@ -801,7 +795,7 @@ option { background: var(--surface2); }
   gap: 0.75rem;
   pointer-events: none;
 }
-
+ 
 .toast {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -819,28 +813,28 @@ option { background: var(--surface2); }
   pointer-events: all;
   border-left-width: 3px;
 }
-
+ 
 .toast.success { border-left-color: var(--green); }
 .toast.error   { border-left-color: var(--red); }
 .toast.info    { border-left-color: var(--blue); }
-
+ 
 .toast-icon { font-size: 1rem; flex-shrink: 0; }
 .toast.success .toast-icon { color: var(--green); }
 .toast.error   .toast-icon { color: var(--red); }
 .toast.info    .toast-icon { color: var(--blue); }
-
+ 
 @keyframes slideInToast {
   from { transform: translateX(120%); opacity: 0; }
   to   { transform: translateX(0);   opacity: 1; }
 }
-
+ 
 @keyframes fadeOutToast {
   from { transform: translateX(0);   opacity: 1; }
   to   { transform: translateX(120%); opacity: 0; }
 }
-
+ 
 .toast.hide { animation: fadeOutToast 0.3s ease forwards; }
-
+ 
 /* =========================================
    LOADING & EMPTY STATES
    ========================================= */
@@ -854,24 +848,24 @@ option { background: var(--surface2); }
   text-align: center;
   gap: 1rem;
 }
-
+ 
 .state-icon {
   font-size: 3.5rem;
   margin-bottom: 0.5rem;
 }
-
+ 
 .state-title {
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--text);
 }
-
+ 
 .state-desc {
   font-size: 0.9rem;
   color: var(--text-muted);
   max-width: 300px;
 }
-
+ 
 .spinner {
   width: 36px;
   height: 36px;
@@ -881,9 +875,9 @@ option { background: var(--surface2); }
   animation: spin 0.7s linear infinite;
   margin-bottom: 0.5rem;
 }
-
+ 
 @keyframes spin { to { transform: rotate(360deg); } }
-
+ 
 /* =========================================
    STATS CARDS (ADMIN)
    ========================================= */
@@ -893,7 +887,7 @@ option { background: var(--surface2); }
   gap: 1rem;
   margin-bottom: 2.5rem;
 }
-
+ 
 .stat-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -903,12 +897,12 @@ option { background: var(--surface2); }
   overflow: hidden;
   transition: all var(--transition);
 }
-
+ 
 .stat-card:hover {
   border-color: var(--accent);
   transform: translateY(-2px);
 }
-
+ 
 .stat-card::before {
   content: '';
   position: absolute;
@@ -920,9 +914,9 @@ option { background: var(--surface2); }
   opacity: 0;
   transition: opacity var(--transition);
 }
-
+ 
 .stat-card:hover::before { opacity: 1; }
-
+ 
 .stat-icon {
   font-size: 1.5rem;
   margin-bottom: 1rem;
@@ -934,13 +928,13 @@ option { background: var(--surface2); }
   border-radius: var(--radius-sm);
   background: var(--surface2);
 }
-
+ 
 .stat-icon.accent { background: rgba(232,255,71,0.1); }
 .stat-icon.green  { background: rgba(71,255,138,0.1); }
 .stat-icon.red    { background: rgba(255,77,77,0.1); }
 .stat-icon.blue   { background: rgba(71,182,255,0.1); }
 .stat-icon.orange { background: rgba(255,170,71,0.1); }
-
+ 
 .stat-value {
   font-family: var(--font-display);
   font-size: 2.2rem;
@@ -948,7 +942,7 @@ option { background: var(--surface2); }
   color: var(--text);
   letter-spacing: 1px;
 }
-
+ 
 .stat-label {
   font-size: 0.8rem;
   color: var(--text-muted);
@@ -956,7 +950,7 @@ option { background: var(--surface2); }
   text-transform: uppercase;
   letter-spacing: 1px;
 }
-
+ 
 .stat-sub {
   font-size: 0.78rem;
   color: var(--text-dim);
@@ -964,7 +958,7 @@ option { background: var(--surface2); }
   padding-top: 0.75rem;
   border-top: 1px solid var(--border);
 }
-
+ 
 /* =========================================
    ADMIN TABLE
    ========================================= */
@@ -974,7 +968,7 @@ option { background: var(--surface2); }
   border-radius: var(--radius);
   overflow: hidden;
 }
-
+ 
 .table-toolbar {
   padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--border);
@@ -984,12 +978,12 @@ option { background: var(--surface2); }
   gap: 1rem;
   flex-wrap: wrap;
 }
-
+ 
 .table-title {
   font-weight: 700;
   font-size: 0.95rem;
 }
-
+ 
 .table-search {
   background: var(--surface2);
   border: 1px solid var(--border);
@@ -1000,17 +994,17 @@ option { background: var(--surface2); }
   width: 220px;
   transition: border-color var(--transition);
 }
-
+ 
 .table-search:focus {
   outline: none;
   border-color: var(--accent);
 }
-
+ 
 .data-table {
   width: 100%;
   border-collapse: collapse;
 }
-
+ 
 .data-table th {
   background: var(--surface2);
   font-size: 0.75rem;
@@ -1023,20 +1017,20 @@ option { background: var(--surface2); }
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
-
+ 
 .data-table td {
   padding: 1rem 1.25rem;
   border-bottom: 1px solid var(--border);
   font-size: 0.875rem;
   vertical-align: middle;
 }
-
+ 
 .data-table tr:last-child td { border-bottom: none; }
-
+ 
 .data-table tr:hover td {
   background: var(--surface2);
 }
-
+ 
 .table-img {
   width: 48px;
   height: 48px;
@@ -1044,13 +1038,13 @@ option { background: var(--surface2); }
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
 }
-
+ 
 .table-actions {
   display: flex;
   gap: 0.5rem;
   align-items: center;
 }
-
+ 
 /* =========================================
    STATUS BADGES
    ========================================= */
@@ -1065,7 +1059,7 @@ option { background: var(--surface2); }
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
-
+ 
 .status-badge::before {
   content: '';
   width: 6px;
@@ -1073,14 +1067,14 @@ option { background: var(--surface2); }
   border-radius: 50%;
   background: currentColor;
 }
-
+ 
 .status-active   { background: rgba(71,255,138,0.12); color: var(--green); }
 .status-inactive { background: rgba(136,136,136,0.12); color: var(--text-muted); }
 .status-pending  { background: rgba(255,170,71,0.12);  color: var(--orange); }
 .status-shipped  { background: rgba(71,182,255,0.12);  color: var(--blue); }
 .status-delivered{ background: rgba(71,255,138,0.12);  color: var(--green); }
 .status-cancelled{ background: rgba(255,77,77,0.12);   color: var(--red); }
-
+ 
 /* =========================================
    ADMIN NAV (distinct from user nav)
    ========================================= */
@@ -1092,7 +1086,7 @@ option { background: var(--surface2); }
   top: 0;
   z-index: 100;
 }
-
+ 
 .admin-nav-inner {
   max-width: 1300px;
   margin: 0 auto;
@@ -1102,20 +1096,20 @@ option { background: var(--surface2); }
   height: 60px;
   gap: 2rem;
 }
-
+ 
 .admin-logo {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
-
+ 
 .admin-logo-text {
   font-family: var(--font-display);
   font-size: 1.5rem;
   letter-spacing: 2px;
   color: var(--text);
 }
-
+ 
 .admin-badge {
   background: var(--accent);
   color: #000;
@@ -1126,13 +1120,13 @@ option { background: var(--surface2); }
   letter-spacing: 1px;
   text-transform: uppercase;
 }
-
+ 
 .admin-nav-links {
   display: flex;
   gap: 0.25rem;
   list-style: none;
 }
-
+ 
 .admin-nav-links a {
   display: flex;
   align-items: center;
@@ -1144,23 +1138,23 @@ option { background: var(--surface2); }
   color: var(--text-muted);
   transition: all var(--transition);
 }
-
+ 
 .admin-nav-links a:hover,
 .admin-nav-links a.active {
   background: var(--surface2);
   color: var(--text);
 }
-
+ 
 .admin-nav-links a.active {
   color: var(--accent);
 }
-
+ 
 .admin-nav-right {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
-
+ 
 .admin-user-chip {
   display: flex;
   align-items: center;
@@ -1172,7 +1166,7 @@ option { background: var(--surface2); }
   font-size: 0.8rem;
   color: var(--text-muted);
 }
-
+ 
 .admin-avatar {
   width: 24px;
   height: 24px;
@@ -1185,7 +1179,7 @@ option { background: var(--surface2); }
   font-size: 0.7rem;
   font-weight: 800;
 }
-
+ 
 /* =========================================
    ADMIN EDIT PANEL (side form)
    ========================================= */
@@ -1195,7 +1189,7 @@ option { background: var(--surface2); }
   gap: 2rem;
   align-items: start;
 }
-
+ 
 .edit-panel {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1204,7 +1198,7 @@ option { background: var(--surface2); }
   top: 80px;
   overflow: hidden;
 }
-
+ 
 .edit-panel-header {
   padding: 1.25rem 1.5rem;
   border-bottom: 1px solid var(--border);
@@ -1213,7 +1207,7 @@ option { background: var(--surface2); }
   justify-content: space-between;
   background: var(--surface2);
 }
-
+ 
 .edit-panel-title {
   font-weight: 700;
   font-size: 0.95rem;
@@ -1221,13 +1215,13 @@ option { background: var(--surface2); }
   align-items: center;
   gap: 0.5rem;
 }
-
+ 
 .edit-panel-body {
   padding: 1.5rem;
   max-height: calc(100vh - 200px);
   overflow-y: auto;
 }
-
+ 
 .edit-panel-footer {
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--border);
@@ -1235,7 +1229,7 @@ option { background: var(--surface2); }
   display: flex;
   gap: 0.75rem;
 }
-
+ 
 /* =========================================
    CONFIRMATION DIALOG
    ========================================= */
@@ -1249,39 +1243,39 @@ option { background: var(--surface2); }
   transform: scale(0.9);
   transition: transform var(--transition);
 }
-
+ 
 .modal-overlay.open .confirm-dialog {
   transform: scale(1);
 }
-
+ 
 .confirm-body {
   padding: 2rem 1.5rem;
   text-align: center;
 }
-
+ 
 .confirm-icon {
   font-size: 2.5rem;
   margin-bottom: 1rem;
 }
-
+ 
 .confirm-title {
   font-weight: 700;
   font-size: 1.1rem;
   margin-bottom: 0.5rem;
 }
-
+ 
 .confirm-text {
   color: var(--text-muted);
   font-size: 0.875rem;
 }
-
+ 
 .confirm-actions {
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--border);
   display: flex;
   gap: 0.75rem;
 }
-
+ 
 /* =========================================
    FOOTER
    ========================================= */
@@ -1291,7 +1285,7 @@ option { background: var(--surface2); }
   padding: 3rem 2rem;
   margin-top: 4rem;
 }
-
+ 
 .footer-inner {
   max-width: 1300px;
   margin: 0 auto;
@@ -1299,7 +1293,7 @@ option { background: var(--surface2); }
   grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 3rem;
 }
-
+ 
 .footer-brand-logo {
   font-family: var(--font-display);
   font-size: 2rem;
@@ -1307,14 +1301,14 @@ option { background: var(--surface2); }
   color: var(--accent);
   margin-bottom: 0.75rem;
 }
-
+ 
 .footer-desc {
   color: var(--text-muted);
   font-size: 0.875rem;
   line-height: 1.7;
   max-width: 260px;
 }
-
+ 
 .footer-col-title {
   font-size: 0.8rem;
   font-weight: 700;
@@ -1323,21 +1317,21 @@ option { background: var(--surface2); }
   color: var(--text);
   margin-bottom: 1.25rem;
 }
-
+ 
 .footer-links {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
 }
-
+ 
 .footer-links a {
   font-size: 0.875rem;
   color: var(--text-muted);
   transition: color var(--transition);
 }
 .footer-links a:hover { color: var(--accent); }
-
+ 
 .footer-bottom {
   max-width: 1300px;
   margin: 0 auto;
@@ -1350,12 +1344,12 @@ option { background: var(--surface2); }
   gap: 1rem;
   flex-wrap: wrap;
 }
-
+ 
 .footer-copyright {
   font-size: 0.8rem;
   color: var(--text-dim);
 }
-
+ 
 /* =========================================
    RESPONSIVE
    ========================================= */
@@ -1370,7 +1364,7 @@ option { background: var(--surface2); }
     grid-template-columns: 1fr 1fr;
   }
 }
-
+ 
 @media (max-width: 768px) {
   .hero-inner {
     grid-template-columns: 1fr;
@@ -1385,36 +1379,32 @@ option { background: var(--surface2); }
   .filters-bar { flex-direction: column; align-items: stretch; }
   .filter-group { min-width: auto; }
 }
-
+ 
 @media (max-width: 480px) {
   .products-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
   .stats-grid { grid-template-columns: 1fr 1fr; }
   .admin-nav-links { display: none; }
 }
-
-
+ 
+ 
 /* ============================================
    CUSTOM PRODUCT PICKER
-   Used in the order form instead of a plain <select>
-   Shows a list of buttons, then collapses to show
-   just the chosen item once selected.
    ============================================ */
-
-/* The outer wrapper — no special style, just a container */
+ 
+/* The outer wrapper (a container)*/
 .product-picker {
   width: 100%;
 }
-
-/* The list of product buttons shown before a product is chosen */
+ 
+/* The list of product buttons before a product is chosen */
 .product-picker-list {
   background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  overflow-y: auto;          /* scroll if there are many products */
-  max-height: 220px;         /* limit height so it doesn't take over the page */
+  overflow-y: auto;
+  max-height: 220px;         
 }
-
-/* Each individual product button in the list */
+ 
 .product-picker-list button {
   display: block;
   width: 100%;
@@ -1428,18 +1418,17 @@ option { background: var(--surface2); }
   cursor: pointer;
   transition: background 0.15s;
 }
-
-/* The last button has no bottom border — looks cleaner */
+ 
 .product-picker-list button:last-child {
   border-bottom: none;
 }
-
-/* Hover effect — highlight the row */
+ 
+/* Hover effect */
 .product-picker-list button:hover {
   background: var(--surface);
   color: var(--accent);
 }
-
+ 
 /* The "selected" box shown AFTER user picks a product */
 .product-picker-selected {
   display: flex;
@@ -1447,14 +1436,14 @@ option { background: var(--surface2); }
   justify-content: space-between;
   padding: 0.75rem 1rem;
   background: var(--surface2);
-  border: 1px solid var(--accent);   /* green/accent border to show it's chosen */
+  border: 1px solid var(--accent);   
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
   font-weight: 600;
   gap: 0.75rem;
 }
-
-/* The "Change" button — looks like a small text link */
+ 
+/* The "Change" button */
 .product-picker-change-btn {
   background: none;
   border: 1px solid var(--border);
@@ -1466,8 +1455,305 @@ option { background: var(--surface2); }
   white-space: nowrap;
   transition: border-color 0.15s, color 0.15s;
 }
-
+ 
 .product-picker-change-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+ 
+ 
+/* <---------------------------------->
+   SHOPPING CART — All new cart styles
+   Added for the cart feature
+ <----------------------------------> */
+ 
+ 
+/* ---- Cart Button in the Navigation Bar ---- */
+.cart-nav-btn {
+  position: relative;       
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+ 
+.cart-nav-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+ 
+/* The little number badge on the cart button (e.g. "3") */
+.cart-count-badge {
+  background: var(--accent);
+  color: #000;                 
+  font-size: 0.65rem;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 20px;         
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  line-height: 1;
+}
+ 
+ 
+/* ---- Cart Overlay---- */
+.cart-overlay {
+  position: fixed;
+  inset: 0;                       
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 200;                  
+  opacity: 0;
+  pointer-events: none;              
+  transition: opacity var(--transition);
+}
+ 
+.cart-overlay.open {
+  opacity: 1;
+  pointer-events: all;               
+}
+ 
+ 
+/* ---- Cart Drawer ---- */
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 420px;        
+  max-width: 100vw;      
+  height: 100vh;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  z-index: 300;         
+  display: flex;
+  flex-direction: column;            
+  transform: translateX(100%);    
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+ 
+.cart-drawer.open {
+  transform: translateX(0);
+}
+ 
+/* Cart drawer - title and close button */
+.cart-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+  flex-shrink: 0;                   
+}
+ 
+.cart-drawer-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+ 
+/* scrollable list of cart items */
+.cart-drawer-body {
+  flex: 1;                           
+  overflow-y: auto;                  
+  padding: 1rem 1.5rem;
+}
+ 
+/* Cart drawer bottom — total price and checkout button */
+.cart-drawer-footer {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface2);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+ 
+/* Row showing "Total" label and the price amount */
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+ 
+.cart-total-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+ 
+.cart-total-amount {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--accent);
+}
+ 
+ 
+/* ---- Individual Cart Item Row ---- */
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+ 
+.cart-item:last-child {
+  border-bottom: none;              
+}
+ 
+/* Small product image in the cart */
+.cart-item-img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  flex-shrink: 0;                   
+}
+ 
+/* Right side of the cart item — name, price, quantity controls */
+.cart-item-info {
+  flex: 1;                          
+  min-width: 0;                     
+}
+ 
+/* Product name in the cart */
+.cart-item-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+ 
+/* Product price */
+.cart-item-price {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+ 
+/* Row containing: – button, number, + button, subtotal */
+.cart-item-qty-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+ 
+/* The – and + buttons for changing quantity in cart */
+.cart-qty-btn {
+  width: 28px;
+  height: 28px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+ 
+.cart-qty-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+ 
+/* The number showing current quantity (e.g. "2")*/
+.cart-qty-num {
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-width: 20px;
+  text-align: center;
+}
+ 
+/* Subtotal for item (price × quantity) */
+.cart-item-subtotal {
+  margin-left: auto;              
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+ 
+/* The cart remove button */
+.cart-remove-btn {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+  align-self: center;
+}
+ 
+.cart-remove-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: rgba(255, 77, 77, 0.08);
+}
+ 
+ 
+/* ---- Empty Cart State ---- */
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  text-align: center;
+  gap: 0.75rem;
+}
+ 
+.cart-empty-icon {
+  font-size: 3rem;
+  opacity: 0.4;
+}
+ 
+.cart-empty-text {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text);
+}
+ 
+.cart-empty-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+ 
+ 
+/* ---- Responsive: narrower cart on small phones ---- */
+@media (max-width: 480px) {
+  .cart-drawer {
+    width: 100vw;                  
+  }
 }

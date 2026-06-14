@@ -1,27 +1,11 @@
-// ============================================
-// admin.js - Admin Panel JavaScript
-// StepUp Store - Capstone Project SP26
-// All 4 HTTP methods: GET, POST, PUT, PATCH, DELETE
-// ============================================
-
 var API_URL = 'http://localhost:3000';
-
-// These variables hold the data we fetch from JSON Server
 var allProducts = [];
 var allOrders = [];
-
-// These keep track of which product is being edited or deleted right now
 var editingProductId = null;
 var deletingProductId = null;
-var editingOrderId = null;
 
-
-// ============================================
 // HELPER FUNCTIONS
-// ============================================
 
-// Show a small popup toast message
-// type: 'success', 'error', or 'info'
 function showToast(message, type) {
   var container = document.getElementById('toast-container');
 
@@ -31,18 +15,16 @@ function showToast(message, type) {
 
   container.appendChild(toast);
 
-  setTimeout(function() {
+  setTimeout(function () {
     toast.remove();
   }, 3500);
 }
 
-// Format a number as PKR currency string
+
 function formatPrice(amount) {
   return 'PKR ' + Number(amount).toLocaleString();
 }
 
-// Format a date string (ISO) into a readable format
-// Example: "2025-02-10T10:00:00Z" → "Feb 10, 2025"
 function formatDate(isoDate) {
   if (!isoDate) return '—';
   return new Date(isoDate).toLocaleDateString('en-PK', {
@@ -52,43 +34,37 @@ function formatDate(isoDate) {
   });
 }
 
-// Build a colored badge for order/product status
-// Example: buildStatusBadge('pending') → <span class="status-badge status-pending">pending</span>
 function buildStatusBadge(status) {
   return '<span class="status-badge status-' + status + '">' + status + '</span>';
 }
 
 
-// ============================================
-// LOAD ALL DATA — GET requests
-// ============================================
 
-// Fetch all products from JSON Server
+// LOAD ALL DATA 
+
+
 async function loadProducts() {
   try {
     var response = await fetch(API_URL + '/products');
 
-    // Check if server responded OK (status 200-299)
     if (!response.ok) {
       throw new Error('Server error: ' + response.status);
     }
 
-    // Parse the JSON response into a JavaScript array
+
     allProducts = await response.json();
 
-    // Now update the UI
     renderProductsTable(allProducts);
     updateProductStats();
     renderCategoryBars();
 
   } catch (error) {
-    // Show error in the table
     document.getElementById('products-tbody').innerHTML =
       '<tr><td colspan="6"><div class="state-container" style="padding:2rem;"><div class="state-icon">⚠️</div><p class="state-title">Failed to load products</p><p class="state-desc">Make sure JSON Server is running on port 3000</p></div></td></tr>';
   }
 }
 
-// Fetch all orders from JSON Server
+// Fetch all orders 
 async function loadOrders() {
   try {
     var response = await fetch(API_URL + '/orders');
@@ -99,7 +75,6 @@ async function loadOrders() {
 
     allOrders = await response.json();
 
-    // Update the UI
     renderOrdersTable(allOrders);
     updateOrderStats();
 
@@ -109,7 +84,7 @@ async function loadOrders() {
   }
 }
 
-// Refresh everything (called when user clicks the Refresh button)
+// Refresh everything.
 async function refreshAll() {
   await loadProducts();
   await loadOrders();
@@ -121,11 +96,9 @@ async function refreshAll() {
 // STATISTICS — Dashboard cards
 // ============================================
 
-// Calculate and show product statistics
 function updateProductStats() {
   var total = allProducts.length;
 
-  // Count how many products are active
   var active = 0;
   for (var i = 0; i < allProducts.length; i++) {
     if (allProducts[i].status === 'active') {
@@ -135,7 +108,6 @@ function updateProductStats() {
 
   var inactive = total - active;
 
-  // Count out-of-stock products
   var outOfStock = 0;
   for (var i = 0; i < allProducts.length; i++) {
     if (allProducts[i].stock === 0) {
@@ -146,7 +118,6 @@ function updateProductStats() {
   // Calculate what % of products are active
   var activePercent = total > 0 ? Math.round((active / total) * 100) : 0;
 
-  // Put the numbers into the stat cards
   document.getElementById('stat-total-products').textContent = total;
   document.getElementById('stat-products-sub').textContent = active + ' active, ' + inactive + ' inactive';
 
@@ -161,7 +132,7 @@ function updateProductStats() {
   }
 }
 
-// Calculate and show order + revenue statistics
+// Calculate and show order + revenue 
 function updateOrderStats() {
   var total = allOrders.length;
 
@@ -173,7 +144,7 @@ function updateOrderStats() {
     }
   }
 
-  // Calculate total revenue (exclude cancelled orders)
+  // Calculate total revenue 
   var revenue = 0;
   for (var i = 0; i < allOrders.length; i++) {
     if (allOrders[i].status !== 'cancelled') {
@@ -184,7 +155,7 @@ function updateOrderStats() {
   document.getElementById('stat-total-orders').textContent = total;
   document.getElementById('stat-orders-sub').textContent = pending + ' pending, ' + (total - pending) + ' processed';
 
-  // Show revenue in a short format (e.g. 55K instead of 55000)
+  // Show revenue 
   var revenueDisplay;
   if (revenue >= 1000000) {
     revenueDisplay = (revenue / 1000000).toFixed(1) + 'M';
@@ -198,7 +169,7 @@ function updateOrderStats() {
   document.getElementById('stat-revenue-sub').textContent = 'From ' + total + ' total orders';
 }
 
-// Draw the inventory bar chart by category
+
 function renderCategoryBars() {
   var container = document.getElementById('category-bars');
   var categories = ['shoes', 'clothing'];
@@ -217,13 +188,12 @@ function renderCategoryBars() {
 
     var count = items.length;
 
-    // Add up all stock in this category
     var totalStock = 0;
     for (var j = 0; j < items.length; j++) {
       totalStock += items[j].stock || 0;
     }
 
-    // Calculate what % of catalog this category takes up
+    // Calculate  % of catalog a category takes up
     var percent = allProducts.length > 0 ? Math.round((count / allProducts.length) * 100) : 0;
 
     html += '<div style="margin-bottom:1.25rem;">';
@@ -242,9 +212,8 @@ function renderCategoryBars() {
 }
 
 
-// ============================================
+
 // RENDER PRODUCTS TABLE
-// ============================================
 
 function renderProductsTable(products) {
   var tbody = document.getElementById('products-tbody');
@@ -303,40 +272,130 @@ function renderProductsTable(products) {
 }
 
 
-// ============================================
 // RENDER ORDERS TABLE
-// ============================================
 
 function renderOrdersTable(orders) {
   var tbody = document.getElementById('orders-tbody');
   var countEl = document.getElementById('orders-count');
 
-  countEl.textContent = '(' + orders.length + ')';
-
   if (orders.length === 0) {
+    countEl.textContent = '(0)';
     tbody.innerHTML = '<tr><td colspan="8"><div class="state-container" style="padding:2rem;"><div class="state-icon">🛒</div><p class="state-title">No orders yet</p></div></td></tr>';
     return;
   }
 
-  var html = '';
+
+  var groups = {};
+  var groupOrder = [];
 
   for (var i = 0; i < orders.length; i++) {
-    var order = orders[i];
+    var o = orders[i];
+    // get the time
+    var minute = (o.createdAt || '').substring(0, 16);
 
-    html += '<tr data-id="' + order.id + '">';
-    html += '<td style="font-weight:600; color:var(--accent);">#' + order.id + '</td>';
-    html += '<td>';
-    html += '<div style="font-weight:600; font-size:0.875rem;">' + order.customerName + '</div>';
-    html += '<div style="font-size:0.75rem; color:var(--text-muted);">' + (order.customerEmail || '') + '</div>';
+    // Build a unique key: email + minute 
+    var key = (o.customerEmail || 'unknown') + '|' + minute;
+
+    if (!groups[key]) {
+      groups[key] = [];
+      groupOrder.push(key);
+    }
+
+
+    groups[key].push(o);
+  }
+
+
+  countEl.textContent = '(' + groupOrder.length + ' orders, ' + orders.length + ' items)';
+
+  // ---- create the TABLE HTML ----
+
+
+  var html = '';
+
+  for (var g = 0; g < groupOrder.length; g++) {
+    var key = groupOrder[g];
+    var group = groups[key];
+
+    var first = group[0];
+
+    var sessionTotal = 0;
+    for (var j = 0; j < group.length; j++) {
+      sessionTotal += group[j].total || 0;
+    }
+
+    // ---- Determine the overall status for the group ----
+    var firstStatus = group[0].status;
+    var allSameStatus = true;
+    for (var j = 1; j < group.length; j++) {
+      if (group[j].status !== firstStatus) {
+        allSameStatus = false;
+        break;
+      }
+    }
+    var groupStatus = allSameStatus ? firstStatus : 'mixed';
+
+    // ---- items list in HTML ----
+
+    var itemsHTML = '';
+    for (var j = 0; j < group.length; j++) {
+      var item = group[j];
+      itemsHTML +=
+        '<div style="padding:0.3rem 0.5rem; border-bottom:1px solid var(--border);">' +
+        '<span style="font-weight:600;">' + item.quantity + '×</span> ' + item.productName +
+        '</div>';
+    }
+
+    // ---- Collect all order IDs in the group ----
+
+    var allIds = [];
+    for (var j = 0; j < group.length; j++) {
+      allIds.push(group[j].id);
+    }
+    var idsJSON = JSON.stringify(allIds).replace(/"/g, '&quot;');
+
+    // ---- Build the table row ----
+
+    html += '<tr>';
+    html += '<td style="font-weight:600; color:var(--accent); white-space:nowrap;">';
+    html += '#' + first.id;
+    if (group.length > 1) {
+      html += '<br><span style="font-size:0.7rem; color:var(--text-dim);">+' + (group.length - 1) + ' more items</span>';
+    }
     html += '</td>';
-    html += '<td style="font-size:0.875rem;">' + order.productName + '</td>';
-    html += '<td style="text-align:center;">' + order.quantity + '</td>';
-    html += '<td style="font-weight:600;">' + formatPrice(order.total) + '</td>';
-    html += '<td>' + buildStatusBadge(order.status) + '</td>';
-    html += '<td style="font-size:0.8rem; color:var(--text-muted);">' + formatDate(order.createdAt) + '</td>';
+
+
     html += '<td>';
-    html += '<button class="btn btn-ghost btn-sm" onclick="openOrderModal(\'' + order.id + '\', \'' + order.status + '\')">Update</button>';
+    html += '<div style="font-weight:600; font-size:0.875rem;">' + first.customerName + '</div>';
+    html += '<div style="font-size:0.75rem; color:var(--text-muted);">' + (first.customerEmail || '') + '</div>';
+    if (first.customerPhone) {
+      html += '<div style="font-size:0.72rem; color:var(--text-dim);">' + first.customerPhone + '</div>';
+    }
+
+    if (first.address) {
+      html += '<div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.25rem; padding-top:0.25rem; border-top:1px solid var(--border);">📍 ' + first.address + '</div>';
+    }
     html += '</td>';
+
+    html += '<td style="font-size:0.875rem; min-width:200px;">';
+    html += '<div style="border:1px solid var(--border); border-radius:6px; overflow:hidden;">' + itemsHTML + '</div>';
+    html += '</td>';
+
+    var totalQty = 0;
+    for (var j = 0; j < group.length; j++) totalQty += group[j].quantity;
+    html += '<td style="text-align:center; font-weight:600;">' + totalQty + '</td>';
+    html += '<td style="font-weight:600;">' + formatPrice(sessionTotal) + '</td>';
+    if (groupStatus === 'mixed') {
+      html += '<td><span class="status-badge" style="background:rgba(136,136,136,0.12); color:var(--text-muted);">● mixed</span></td>';
+    } else {
+      html += '<td>' + buildStatusBadge(groupStatus) + '</td>';
+    }
+
+    html += '<td style="font-size:0.8rem; color:var(--text-muted);">' + formatDate(first.createdAt) + '</td>';
+    html += '<td>';
+    html += '<button class="btn btn-ghost btn-sm" onclick="openOrderModal(' + "'" + idsJSON + "'" + ', \'' + groupStatus + '\')">Update</button>';
+    html += '</td>';
+
     html += '</tr>';
   }
 
@@ -344,13 +403,12 @@ function renderOrdersTable(orders) {
 }
 
 
-// ============================================
-// EDIT PRODUCT — PUT request
-// ============================================
+//===================
+// EDIT PRODUCT 
+//==================
 
 // Load a product's data into the edit form
 function loadEditForm(productId) {
-  // Find the product in our array
   var product = null;
   for (var i = 0; i < allProducts.length; i++) {
     if (allProducts[i].id === productId) {
@@ -359,12 +417,10 @@ function loadEditForm(productId) {
     }
   }
 
-  if (!product) return; // product not found, stop
+  if (!product) return;
 
-  // Remember which product we are editing
   editingProductId = productId;
 
-  // Fill in the form fields with the product's current values
   document.getElementById('edit-id').value = product.id;
   document.getElementById('edit-name').value = product.name;
   document.getElementById('edit-brand').value = product.brand;
@@ -381,9 +437,7 @@ function loadEditForm(productId) {
 
   // Update the edit panel title
   document.getElementById('edit-panel-mode').textContent = 'Editing: ' + product.name;
-
-  // Show the edit panel
-  var panel = document.getElementById('edit-panel');
+  var panel = document.getElementById('edit-panel');//show edit panel
   panel.style.display = 'block';
   panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
@@ -453,11 +507,9 @@ function validateEditForm() {
   return isValid;
 }
 
-// Save the edited product using a PUT request
+// Save the edited produc.
 async function saveEdit() {
   if (!editingProductId) return;
-
-  // Validate first
   if (!validateEditForm()) return;
 
   // Disable button to prevent double clicks
@@ -467,7 +519,6 @@ async function saveEdit() {
   saveTxt.textContent = 'Saving...';
 
   // Build the updated product object with all fields
-  // PUT replaces the ENTIRE product, so we must send every field
   var updatedProduct = {
     id: editingProductId,
     name: document.getElementById('edit-name').value.trim(),
@@ -520,9 +571,9 @@ function cancelEdit() {
 }
 
 
-// ============================================
+
 // ADD PRODUCT — POST request
-// ============================================
+
 
 // Validate the Add Product form
 function validateAddForm() {
@@ -675,9 +726,9 @@ function resetAddForm() {
 }
 
 
-// ============================================
+
 // DELETE PRODUCT — DELETE request
-// ============================================
+
 
 // Show the delete confirmation popup
 function confirmDelete(productId, productName) {
@@ -697,7 +748,7 @@ function closeDeleteModal() {
   document.getElementById('delete-modal').classList.remove('open');
 }
 
-// Actually send the DELETE request to JSON Server
+// send the DELETE request to JSON Server...
 async function executeDelete() {
   if (!deletingProductId) return;
 
@@ -735,44 +786,71 @@ async function executeDelete() {
 }
 
 
-// ============================================
+
 // UPDATE ORDER STATUS — PATCH request
-// ============================================
 
-// Open the order status modal
-function openOrderModal(orderId, currentStatus) {
-  editingOrderId = orderId;
 
-  // Find the order and show its details in the modal
-  var order = null;
+
+//store an ARRAY of IDs (even if there is only one)
+var editingOrderIds = [];
+
+function openOrderModal(orderIdsInput, currentStatus) {
+  try {
+
+    var parsed = JSON.parse(orderIdsInput);
+    if (Array.isArray(parsed)) {
+      editingOrderIds = parsed;
+    } else {
+      editingOrderIds = [String(parsed)];
+    }
+  } catch (e) {
+
+    editingOrderIds = [orderIdsInput];
+  }
+
+  // Find the first order to show some info in the modal description
+  var firstOrder = null;
   for (var i = 0; i < allOrders.length; i++) {
-    if (allOrders[i].id === orderId) {
-      order = allOrders[i];
+    if (allOrders[i].id === editingOrderIds[0]) {
+      firstOrder = allOrders[i];
       break;
     }
   }
 
-  if (order) {
-    document.getElementById('order-modal-desc').textContent =
-      'Order #' + orderId + ' — ' + order.productName + ' (' + order.customerName + ')';
+  // build a description text for the modal
+  if (firstOrder) {
+    var desc = firstOrder.customerName + ' — ';
+    if (editingOrderIds.length === 1) {
+      // Single item: show product name
+      desc += firstOrder.productName;
+    } else {
+      // Multiple items: show how many items are being updated
+      desc += editingOrderIds.length + ' items in this order';
+    }
+    document.getElementById('order-modal-desc').textContent = desc;
   }
 
-  // Pre-select the current status
-  document.getElementById('order-new-status').value = currentStatus;
+  // Pre-select the current status in the dropdown
+  // If status is "mixed", default to "pending" so admin must pick something
+  var statusToSelect = (currentStatus === 'mixed') ? 'pending' : currentStatus;
+  document.getElementById('order-new-status').value = statusToSelect;
 
   // Open the modal
   document.getElementById('order-modal').classList.add('open');
 }
 
-// Close the order modal
+// Close the order modal without saving
 function closeOrderModal() {
-  editingOrderId = null;
+  editingOrderIds = [];
   document.getElementById('order-modal').classList.remove('open');
 }
 
-// Save the new order status using PATCH
+// ============================================
+// SAVE ORDER STATUS — PATCH request
+// ============================================
+
 async function saveOrderStatus() {
-  if (!editingOrderId) return;
+  if (editingOrderIds.length === 0) return;
 
   var newStatus = document.getElementById('order-new-status').value;
   var saveBtn = document.getElementById('save-order-status-btn');
@@ -780,29 +858,38 @@ async function saveOrderStatus() {
   saveBtn.textContent = 'Saving...';
 
   try {
-    // PATCH request — only updates the 'status' field, not the whole order
-    // This is different from PUT which replaces everything
-    var response = await fetch(API_URL + '/orders/' + editingOrderId, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        status: newStatus,
-        updatedAt: new Date().toISOString()
-      })
-    });
+    // Loop through every order ID in the group and PATCH each one
+    for (var i = 0; i < editingOrderIds.length; i++) {
+      var id = editingOrderIds[i];
 
-    if (!response.ok) {
-      throw new Error('Server returned: ' + response.status);
+      // PATCH request — only updates 'status' and 'updatedAt', nothing else
+      var response = await fetch(API_URL + '/orders/' + id, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          status: newStatus,
+          updatedAt: new Date().toISOString()
+        })
+      });
+
+      // If any single PATCH fails, throw an error to stop the loop
+      if (!response.ok) {
+        throw new Error('Server error on order #' + id + ': ' + response.status);
+      }
     }
 
-    showToast('Order #' + editingOrderId + ' status updated to "' + newStatus + '"', 'success');
+    // All PATCHes succeeded
+    var count = editingOrderIds.length;
+    showToast(
+      count + ' item' + (count > 1 ? 's' : '') + ' updated to "' + newStatus + '"',
+      'success'
+    );
+
     closeOrderModal();
-    await loadOrders(); // reload the orders table
+    await loadOrders(); // reload the table to show the new statuses
 
   } catch (error) {
-    showToast('Failed to update order status.', 'error');
+    showToast('Failed to update order status. Please try again.', 'error');
   } finally {
     saveBtn.disabled = false;
     saveBtn.textContent = 'Update Status';
@@ -829,7 +916,7 @@ function filterProductsTable() {
     var matchesSearch = true;
     if (searchText !== '') {
       matchesSearch = product.name.toLowerCase().includes(searchText) ||
-                      product.brand.toLowerCase().includes(searchText);
+        product.brand.toLowerCase().includes(searchText);
     }
 
     // Check if product matches the status filter
@@ -876,14 +963,14 @@ function setupEventListeners() {
   document.getElementById('confirm-delete-btn').addEventListener('click', executeDelete);
 
   // Close delete modal when clicking the dark overlay behind it
-  document.getElementById('delete-modal').addEventListener('click', function(e) {
+  document.getElementById('delete-modal').addEventListener('click', function (e) {
     if (e.target === document.getElementById('delete-modal')) {
       closeDeleteModal();
     }
   });
 
   // Close order modal when clicking the dark overlay
-  document.getElementById('order-modal').addEventListener('click', function(e) {
+  document.getElementById('order-modal').addEventListener('click', function (e) {
     if (e.target === document.getElementById('order-modal')) {
       closeOrderModal();
     }
@@ -893,9 +980,9 @@ function setupEventListeners() {
   document.getElementById('save-order-status-btn').addEventListener('click', saveOrderStatus);
 
   // Search bar — use debounce so we don't filter on every single keystroke
-  // debounce means: wait 300ms after user stops typing, then run
+
   var searchTimeout;
-  document.getElementById('admin-search').addEventListener('input', function() {
+  document.getElementById('admin-search').addEventListener('input', function () {
     clearTimeout(searchTimeout);
     searchTimeout = setTimeout(filterProductsTable, 300);
   });
@@ -908,7 +995,7 @@ function setupEventListeners() {
   document.getElementById('order-status-filter').addEventListener('change', filterOrdersTable);
 
   // Close modals when pressing Escape key
-  document.addEventListener('keydown', function(e) {
+  document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       closeDeleteModal();
       closeOrderModal();
@@ -917,11 +1004,11 @@ function setupEventListeners() {
 }
 
 
-// ============================================
-// START THE APP
-// ============================================
 
-document.addEventListener('DOMContentLoaded', function() {
+// START THE APP
+
+
+document.addEventListener('DOMContentLoaded', function () {
   setupEventListeners(); // attach all event listeners
   loadProducts();         // GET products from JSON Server
   loadOrders();           // GET orders from JSON Server

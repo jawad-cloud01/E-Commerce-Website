@@ -12,9 +12,9 @@
       "color": "Black/White",
       "description": "Lightweight running shoe with max air cushioning for all-day comfort.",
       "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80",
-      "status": "inactive",
+      "status": "active",
       "featured": true,
-      "updatedAt": "2026-06-05T11:15:03.721Z"
+      "updatedAt": "2026-06-14T07:36:20.917Z"
     },
     {
       "id": "2",
@@ -99,10 +99,10 @@
     {
       "id": "7",
       "name": "New Balance 574",
-      "category": "shoes",
       "brand": "New Balance",
+      "category": "shoes",
       "price": 11000,
-      "originalPrice": 13000,
+      "originalPrice": 11000,
       "stock": 12,
       "size": "44",
       "color": "Navy/Grey",
@@ -110,7 +110,7 @@
       "image": "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&q=80",
       "status": "active",
       "featured": true,
-      "createdAt": "2025-02-01T08:00:00Z"
+      "updatedAt": "2026-06-14T07:33:02.639Z"
     },
     {
       "id": "8",
@@ -251,10 +251,10 @@
       "address": "Islamia Colony",
       "quantity": 1,
       "total": 1200,
-      "status": "shipped",
+      "status": "cancelled",
       "createdAt": "2026-06-05T07:58:54.791Z",
       "id": "ZsrUjwtZfWo",
-      "updatedAt": "2026-06-05T08:00:12.795Z"
+      "updatedAt": "2026-06-14T06:59:45.668Z"
     },
     {
       "productId": "6GmJ2_eoPec",
@@ -269,6 +269,115 @@
       "createdAt": "2026-06-05T11:14:41.564Z",
       "id": "8LWdxnE2feY",
       "updatedAt": "2026-06-05T11:16:55.038Z"
+    },
+    {
+      "productId": "3",
+      "productName": "Puma RS-X",
+      "customerName": "jawad",
+      "customerEmail": "you@gmail.com",
+      "customerPhone": "03098293876",
+      "address": "bahawalpur punjab",
+      "quantity": 2,
+      "total": 19000,
+      "status": "cancelled",
+      "createdAt": "2026-06-14T07:22:58.244Z",
+      "id": "MjxnwFHd6Hg",
+      "updatedAt": "2026-06-14T07:27:07.500Z"
+    },
+    {
+      "productId": "3",
+      "productName": "Puma RS-X",
+      "customerName": "ahmad hassan",
+      "customerEmail": "iub!@gmail.com",
+      "customerPhone": "03098765785",
+      "address": "house # street",
+      "quantity": 1,
+      "total": 9500,
+      "status": "shipped",
+      "createdAt": "2026-06-14T07:24:01.244Z",
+      "id": "Mn4VBgeD-0Y",
+      "updatedAt": "2026-06-14T07:29:04.461Z"
+    },
+    {
+      "productId": "4",
+      "productName": "Levi's Slim Fit Jeans",
+      "customerName": "ahmad hassan",
+      "customerEmail": "iub!@gmail.com",
+      "customerPhone": "03098765785",
+      "address": "house # street",
+      "quantity": 1,
+      "total": 4500,
+      "status": "shipped",
+      "createdAt": "2026-06-14T07:24:01.300Z",
+      "id": "kirfLlaXFqg",
+      "updatedAt": "2026-06-14T07:29:04.536Z"
+    },
+    {
+      "productId": "2",
+      "productName": "Adidas Ultraboost 22",
+      "customerName": "basit",
+      "customerEmail": "basit@gmail.com",
+      "customerPhone": "03087675645",
+      "address": "house @ deleievery",
+      "quantity": 1,
+      "total": 14000,
+      "status": "shipped",
+      "createdAt": "2026-06-14T07:24:53.954Z",
+      "id": "lizh_29F3uo",
+      "updatedAt": "2026-06-14T07:29:34.972Z"
+    },
+    {
+      "productId": "4",
+      "productName": "Levi's Slim Fit Jeans",
+      "customerName": "basit",
+      "customerEmail": "basit@gmail.com",
+      "customerPhone": "03087675645",
+      "address": "house @ deleievery",
+      "quantity": 1,
+      "total": 4500,
+      "status": "shipped",
+      "createdAt": "2026-06-14T07:24:54.039Z",
+      "id": "aS4fw48417w",
+      "updatedAt": "2026-06-14T07:29:35.042Z"
+    },
+    {
+      "productId": "fzUhZlmfZR8",
+      "productName": "Casual Shirt",
+      "customerName": "ali khan",
+      "customerEmail": "ali@gmail.com",
+      "customerPhone": "03367865783",
+      "address": "house street",
+      "quantity": 1,
+      "total": 1500,
+      "status": "pending",
+      "createdAt": "2026-06-14T07:34:04.347Z",
+      "id": "xVC4mYO-2zo"
+    },
+    {
+      "productId": "slJHtZgSA-Q",
+      "productName": "Men Jacket",
+      "customerName": "ali khan",
+      "customerEmail": "ali@gmail.com",
+      "customerPhone": "03367865783",
+      "address": "house street",
+      "quantity": 1,
+      "total": 12000,
+      "status": "pending",
+      "createdAt": "2026-06-14T07:34:04.429Z",
+      "id": "0iBrUXb7HHs"
+    },
+    {
+      "productId": "8",
+      "productName": "Tommy Hilfiger Polo",
+      "customerName": "ali khan",
+      "customerEmail": "ali@gmail.com",
+      "customerPhone": "03367865783",
+      "address": "house street",
+      "quantity": 1,
+      "total": 3800,
+      "status": "pending",
+      "createdAt": "2026-06-14T07:34:04.453Z",
+      "id": "OFKxhhq5LIE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
